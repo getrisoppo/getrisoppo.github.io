@@ -842,11 +842,53 @@
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0, 186, 112, 0.4);
             transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 10px;
         }
 
         .modal-btn:hover {
             background: #008f53;
             transform: translateY(-2px);
+        }
+
+        .modal-btn.btn-secondary {
+            background: #4285F4;
+            box-shadow: 0 5px 15px rgba(66, 133, 244, 0.4);
+        }
+
+        .modal-btn.btn-secondary:hover {
+            background: #3367D6;
+        }
+
+        .modal-bio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-bio-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 3px solid var(--oppo-green);
+        }
+
+        .modal-bio-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .modal-bio-title {
+            font-size: 0.85rem;
+            color: #666;
         }
 
         /* --- PROFILE & CONTACT --- */
@@ -1434,7 +1476,7 @@
                         </div>
                     </div>
 
-                    <div class="location-box">
+                    <div class="location-box" onclick="openLocationModal()" style="cursor: pointer;">
                         <div class="loc-icon">
                             <i class="fas fa-map-marked-alt"></i>
                         </div>
@@ -1502,11 +1544,11 @@
                     <h3>Reno15 Pro Max 5G</h3>
                     <p class="price">Ultimate Choice</p>
                     <ul class="specs-list">
-                        <li><i class="fas fa-microchip"></i> Dimensity 8450 (Dewa Gaming)</li>
-                        <li><i class="fas fa-memory"></i> 12GB RAM / 512GB ROM</li>
+                        <li><i class="fas fa-microchip"></i> Mediatek Dimensity 8450</li>
+                        <li><i class="fas fa-memory"></i> 12GB / 512GB </li>
                         <li><i class="fas fa-camera"></i> 200MP Main + 50MP Tele</li>
-                        <li><i class="fas fa-battery-full"></i> 6500mAh + 80W VOOC</li>
-                        <li><i class="fas fa-mobile-alt"></i> 6.78" AMOLED 120Hz</li>
+                        <li><i class="fas fa-battery-full"></i> 6500mAh + 80W SuperVOOC</li>
+                        <li><i class="fas fa-mobile-alt"></i> 6.78" AMOLED FHD 120Hz</li>
                     </ul>
                     <a href="https://wa.me/6285732192828?text=Halo%20Kak%20Getris,%20saya%20mau%20tanya%20stok%20OPPO%20Reno%2015%20Pro%20Max%20warnanya%20apa%20aja?"
                         target="_blank" class="card-btn">Tanya Stok</a>
@@ -1528,10 +1570,10 @@
                     <p class="price">Performa Mantap</p>
                     <ul class="specs-list">
                         <li><i class="fas fa-microchip"></i> Snapdragon® 7 Gen 4</li>
-                        <li><i class="fas fa-memory"></i> 8GB/12GB RAM, 256GB ROM</li>
+                        <li><i class="fas fa-memory"></i> 8GB/256GB | 12GB/256GB </li>
                         <li><i class="fas fa-camera"></i> 50MP OIS (Sony IMX882)</li>
                         <li><i class="fas fa-battery-full"></i> 6500mAh + 80W VOOC</li>
-                        <li><i class="fas fa-mobile-alt"></i> 6.59" AMOLED 120Hz</li>
+                        <li><i class="fas fa-mobile-alt"></i> 6.59" AMOLED FHD </li>
                     </ul>
                     <a href="https://wa.me/6285732192828?text=Halo%20Kak%20Getris,%20saya%20tertarik%20dengan%20OPPO%20Reno%2015%205G%20biasa."
                         target="_blank" class="card-btn">Tanya Stok</a>
@@ -1554,8 +1596,8 @@
                     <h3>Reno15 F 5G</h3>
                     <p class="price">All Rounder</p>
                     <ul class="specs-list">
-                        <li><i class="fas fa-microchip"></i> Snapdragon® 6 Gen 1</li>
-                        <li><i class="fas fa-memory"></i> 8GB/12GB RAM</li>
+                        <li><i class="fas fa-microchip"></i> Snapdragon® 6 Gen 1 Mobile Platform</li>
+                        <li><i class="fas fa-memory"></i> 8GB/128GB/256GB | 12GB/256GB</li>
                         <li><i class="fas fa-camera"></i> 50MP Main + 8MP Wide</li>
                         <li><i class="fas fa-battery-full"></i> 7000mAh (Super Awet!)</li>
                         <li><i class="fas fa-mobile-alt"></i> 6.67" AMOLED FHD+</li>
@@ -1684,7 +1726,7 @@
                 <div class="modal-close" onclick="closeModal()">&times;</div>
                 <h3 id="modalTitle">Judul Fitur</h3>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" id="modalBody">
                 <i class="fas fa-star modal-icon" id="modalIcon"></i>
                 <p id="modalText">Deskripsi fitur disini.</p>
                 <button class="modal-btn" onclick="closeModal()">Keren Banget!</button>
@@ -1726,6 +1768,30 @@
 
         function closeModal() {
             document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function openLocationModal() {
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.innerText = "Kunjungi Kami";
+
+            modalBody.innerHTML = `
+                <div class="modal-bio">
+                    <img src="https://images2.imgbox.com/42/ee/ZYB4KeHz_o.jpeg" alt="Getris Rochmawati" class="modal-bio-img">
+                    <div class="modal-bio-name">Getris Rochmawati</div>
+                    <div class="modal-bio-title">Sales Specialist OPPO Madiun</div>
+                </div>
+                <p>Mau lihat unitnya langsung? Atau tanya-tanya promo Reno15? Yuk, temui saya di <b>Maju Hardware Megastore Madiun</b>.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Maju+Hardware+Megastore+Madiun" target="_blank" class="modal-btn btn-secondary">
+                    <i class="fas fa-map-marker-alt"></i> Lihat di Google Maps
+                </a>
+                <a href="https://wa.me/6285732192828?text=Halo%20Kak%20Getris,%20saya%20mau%20mampir%20ke%20Maju%20Hardware%20minta%20serloknya%20dong" target="_blank" class="modal-btn">
+                    <i class="fab fa-whatsapp"></i> Hubungi Getris
+                </a>
+            `;
+
+            document.getElementById('modalOverlay').classList.add('active');
         }
 
         // Script untuk Mobile Menu Toggle (UPDATE: Auto-Close)
